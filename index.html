@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>San Joaquin Valley Town Hall</title>
+  <!-- add favicon -->
+  <link rel="icon" href="images/favicon.ico" />
+  <style>
+    :root{
+      --max-width:1100px;
+      --gap:1.25rem;
+      --accent:#0b63c6;
+      --muted:#666;
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --radius:8px;
+      --shadow: 0 2px 6px rgba(12,18,30,0.06);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111;
+      line-height:1.45;
+      display:flex;
+      justify-content:center;
+      padding:2rem 1rem;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:var(--gap);
+    }
+
+    h1{
+      margin:0;
+      margin-bottom:.5rem; /* added: extra space below the title */
+      font-size:clamp(1.5rem,2.5vw,2.25rem);
+      letter-spacing:0.2px;
+    }
+
+    nav{
+      margin-top:1.5rem; /* increased top gap between title and nav */
+      display:flex;
+      justify-content:center;
+    }
+
+    .nav-list{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav-list a{
+      display:inline-block;
+      padding:.5rem .75rem;
+      color:var(--accent);
+      text-decoration:none;
+      border-radius:6px;
+      font-weight:600;
+      font-size:1.05rem; /* increased navbar link size */
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus{
+      background:rgba(11,99,198,0.08);
+      outline:none;
+      box-shadow:0 0 0 3px rgba(11,99,198,0.08);
+    }
+
+    /* visual indication for the active link (uses aria-current="page") */
+    .nav-list a[aria-current="page"]{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 2px 6px rgba(11,99,198,0.18);
+    }
+
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+    }
+
+    /* two-column layout on wide screens */
+    @media (min-width:900px){
+      main{
+        flex-direction:row;
+        align-items:flex-start;
+        gap:2rem;
+      }
+    }
+
+    .content{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:1.25rem;
+      box-shadow:var(--shadow);
+      flex:2 1 60%;
+      min-width:0;
+    }
+
+    .sidebar{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:1.25rem;
+      box-shadow:var(--shadow);
+      flex:1 1 35%;
+      min-width:0;
+    }
+
+    .hero{
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      margin-bottom:1rem;
+    }
+
+    .hero .lead{
+      font-size:1rem;
+      color:var(--muted);
+    }
+
+    .cards{
+      display:grid;
+      gap:.75rem;
+      grid-template-columns:1fr;
+    }
+
+    @media (min-width:700px){
+      .cards{ grid-template-columns:repeat(2,1fr) }
+    }
+
+    .card{
+      padding:.75rem;
+      background:linear-gradient(180deg,#fff,#fcfdff);
+      border-radius:6px;
+      border:1px solid #eef2f7;
+    }
+
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      padding:.6rem .9rem;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    footer{
+      margin-top:var(--gap);
+      text-align:center;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* small-screen tweaks */
+    @media (max-width:520px){
+      .nav-list a{ padding:.45rem .5rem; font-size:.95rem }
+      header{ padding:0 .25rem }
+      .hero{ flex-direction:column; align-items:flex-start }
+    }
+
+    /* dropdown styles for the Speakers menu */
+    .nav-list .dropdown {
+      position: relative;
+    }
+
+    .nav-list .dropdown-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      padding: .5rem .75rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .nav-list .dropdown-toggle:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(11,99,198,0.08);
+    }
+
+    .nav-list .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      background: var(--card);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(12,18,30,0.12);
+      padding: .4rem;
+      min-width: 160px;
+      list-style: none;
+      margin: 0;
+      z-index: 40;
+    }
+
+    .nav-list .dropdown-menu li { margin: 0; }
+
+    .nav-list .dropdown-menu a,
+    .nav-list .dropdown-menu .disabled {
+      display: block;
+      padding: .5rem .75rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .nav-list .dropdown-menu a:hover,
+    .nav-list .dropdown-menu a:focus {
+      background: rgba(11,99,198,0.08);
+    }
+
+    .nav-list .dropdown-menu .disabled {
+      color: var(--muted);
+      cursor: default;
+    }
+
+    /* Show menu on hover or keyboard focus */
+    .nav-list .dropdown:hover .dropdown-menu,
+    .nav-list .dropdown:focus-within .dropdown-menu,
+    .nav-list .dropdown-toggle:hover + .dropdown-menu,
+    .nav-list .dropdown-toggle:focus + .dropdown-menu {
+      display: block;
+    }
+
+    /* Mobile: ensure dropdown menu flows with the stacked nav */
+    @media (max-width:700px) {
+      .nav-list .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding-left: 0.5rem;
+      }
+      .nav-list .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header role="banner">
+      <!-- show logo above the title -->
+      <img src="images/logo.gif" alt="San Joaquin Valley Town Hall logo" style="height:64px; display:block; margin:0 auto .5rem;">
+      <h1>San Joaquin Valley Town Hall</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#" aria-current="page">Home</a></li>
+
+          <!-- replaced single Speakers link with a dropdown -->
+          <li class="dropdown">
+            <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Speakers ▾</button>
+            <ul class="dropdown-menu" role="menu" aria-label="Speakers submenu">
+              <li role="none"><a role="menuitem" href="sampson.html">Sampson</a></li>
+              <li role="none"><a role="menuitem" href="schell.html">C. Schell</a></li>
+              <li role="none"><span class="disabled" role="menuitem" aria-disabled="true">Coming Soon</span></li>
+            </ul>
+          </li>
+
+          <li><a href="#tickets">Get Tickets</a></li>
+          <li><a href="#member">Become a Member</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content" aria-labelledby="actions">
+        <div>
+          <h3 id="tickets">Get Tickets</h3>
+          <p>Tickets are available online and at the door. Early bird discounts for members.</p>
+          <p><a class="cta" href="#tickets">Buy Tickets</a></p>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #eef2f7;margin:1rem 0">
+
+        <div>
+          <h3 id="member">Become a Member</h3>
+          <p>Support community programming and receive discounted tickets, priority seating, and newsletters.</p>
+          <p><a href="#member" class="cta" style="background:#0a8a5e">Join</a></p>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #eef2f7;margin:1rem 0">
+
+        <div>
+          <h4>Contact</h4>
+          <p style="margin:.25rem 0">info@sjvtownhall.org</p>
+          <p style="margin:.25rem 0">(555) 123-4567</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-labelledby="notes">
+      <div>
+        <h3 id="notes">Lecture Notes</h3>
+        <p>Event change for November: SJV Town Hall is pleased to announce the addition of award-winning author Andrew Ross Sorkin. The appearance of previously scheduled speaker, Greg Mortenson, has been postponed.</p>
+
+        <h4>Day, time, and location</h4>
+        <p>All one-hour lectures are on the second Wednesday of the month beginning at 10:30 a.m. at William Saroyan Theatre, 700 M Street, Fresno, CA.</p>
+      </div>
+    </aside>
+
+    <footer>
+      © <span id="year"></span> San Joaquin Valley Town Hall — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // small script to keep footer year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

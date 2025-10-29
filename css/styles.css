@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background: #35424a;
+    color: #ffffff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+
+nav a:hover {
+    background: #e8491d;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+footer {
+    background: #35424a;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+@media (max-width:700px) {
+    /* hide the nav list by default and stack vertically when opened */
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        background: #35424a;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        padding: 10px 0;
+        margin: 0;
+        z-index: 40;
+    }
+
+    .nav-list li {
+        text-align: center;
+        margin: 0;
+    }
+
+    .nav-list a {
+        display: block;
+        padding: 12px 16px;
+    }
+
+    /* visually hide the checkbox but keep it accessible */
+    #nav-toggle {
+        position: absolute;
+        clip: rect(1px, 1px, 1px, 1px);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+        border: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* the label acts as the button (hamburger / x) */
+    .nav-toggle-label {
+        display: inline-block;
+        cursor: pointer;
+        width: 44px;
+        height: 44px;
+        line-height: 44px;
+        text-align: center;
+        border-radius: 6px;
+        background: transparent;
+        color: #ffffff;
+        font-size: 22px;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        margin-left: 10px;
+    }
+
+    /* place the toggle near the nav; adapt to your header layout */
+    header {
+        position: relative;
+    }
+
+    /* hamburger icon (☰) when unchecked */
+    /* tries several DOM orderings so the CSS works even if the checkbox/label/nav are placed in different nearby orders */
+    #nav-toggle + .nav-toggle-label::before,
+    .nav-toggle-label::before {
+        content: "\2630"; /* ☰ */
+        display: inline-block;
+    }
+
+    /* when the checkbox is checked show the nav and change the icon to "x" */
+    /* common sibling orders */
+    #nav-toggle:checked ~ nav .nav-list,
+    #nav-toggle:checked + .nav-toggle-label + nav .nav-list,
+    nav #nav-toggle:checked + .nav-list,
+    nav #nav-toggle:checked ~ .nav-list {
+        display: flex;
+    }
+
+    /* icon switch to "x" when checked (again supporting a few ordering options) */
+    #nav-toggle:checked + .nav-toggle-label::before,
+    #nav-toggle:checked ~ .nav-toggle-label::before,
+    nav #nav-toggle:checked + .nav-toggle-label::before {
+        content: "\2715"; /* ✕ */
+    }
+
+    /* better touch targets and contrast for the open menu */
+    .nav-list a {
+        color: #ffffff;
+    }
+
+    .nav-list a:hover {
+        background: #e8491d;
+    }
+}

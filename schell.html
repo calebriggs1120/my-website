@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fossil Threads in the Web of Life - San Joaquin Valley Town Hall</title>
+  <!-- add favicon -->
+  <link rel="icon" href="images/favicon.ico" />
+  <style>
+    /* ...existing code from index.html style section... */
+
+    nav{
+      margin-top:1.5rem;
+      display:flex;
+      justify-content:center;
+    }
+
+    .nav-list{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .nav-list a{
+      display:inline-block;
+      padding:.5rem .75rem;
+      color:var(--accent);
+      text-decoration:none;
+      border-radius:6px;
+      font-weight:600;
+      font-size:1.05rem;
+    }
+
+    .nav-list a:hover,
+    .nav-list a:focus{
+      background:rgba(11,99,198,0.08);
+      outline:none;
+      box-shadow:0 0 0 3px rgba(11,99,198,0.08);
+    }
+
+    .nav-list a[aria-current="page"]{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 2px 6px rgba(11,99,198,0.18);
+    }
+
+    /* dropdown styles */
+    .nav-list .dropdown {
+      position: relative;
+    }
+
+    .nav-list .dropdown-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      padding: .5rem .75rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .nav-list .dropdown-toggle:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(11,99,198,0.08);
+    }
+
+    .nav-list .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      background: var(--card);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(12,18,30,0.12);
+      padding: .4rem;
+      min-width: 160px;
+      list-style: none;
+      margin: 0;
+      z-index: 40;
+    }
+
+    .nav-list .dropdown-menu li { margin: 0; }
+
+    .nav-list .dropdown-menu a,
+    .nav-list .dropdown-menu .disabled {
+      display: block;
+      padding: .5rem .75rem;
+      color: var(--accent);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .nav-list .dropdown-menu a:hover,
+    .nav-list .dropdown-menu a:focus {
+      background: rgba(11,99,198,0.08);
+    }
+
+    .nav-list .dropdown-menu .disabled {
+      color: var(--muted);
+      cursor: default;
+    }
+
+    .nav-list .dropdown:hover .dropdown-menu,
+    .nav-list .dropdown:focus-within .dropdown-menu,
+    .nav-list .dropdown-toggle:hover + .dropdown-menu,
+    .nav-list .dropdown-toggle:focus + .dropdown-menu {
+      display: block;
+    }
+
+    @media (max-width:700px) {
+      .nav-list .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding-left: 0.5rem;
+      }
+      .nav-list .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    /* ...existing code... */
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header role="banner">
+      <!-- show logo above the title -->
+      <img src="images/logo.gif" alt="San Joaquin Valley Town Hall logo" style="height:64px; display:block; margin:0 auto .5rem;">
+      <h1>San Joaquin Valley Town Hall</h1>
+      <p class="lead">Bringing cutting-edge speakers to the valley</p>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- dropdown for Speakers -->
+          <li class="dropdown">
+            <button type="button" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">Speakers ▾</button>
+            <ul class="dropdown-menu" role="menu" aria-label="Speakers submenu">
+              <li role="none"><a role="menuitem" href="sampson.html" aria-current="page">Sampson</a></li>
+              <li role="none"><a role="menuitem" href="schell.html" aria-current="page">C. Schell</a></li>
+              <li role="none"><span class="disabled" role="menuitem" aria-disabled="true">Coming Soon</span></li>
+            </ul>
+          </li>
+
+          <li><a href="#tickets">Get Tickets</a></li>
+          <li><a href="#member">Become a Member</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content" aria-labelledby="main-title">
+        <h2 id="main-title">More Than a Game</h2>
+        <!-- added speaker image -->
+        <img src="images/icon_s.png" alt="Caleb Schell" style="max-width:100%;height:auto;margin:.5rem 0 1rem;display:block;">
+        
+        <p>Have you thought that games were useless? Simply a waste of time to keep you occupied? Think again.
+          Caleb will be discussing the importance of games and how they help us learn about ourselves
+          and how we relate to others. Through his own experience and research, insights will be shared
+          on how to use games as a way to better understand others and build connections in our daily lives. 
+        </p>
+
+        <h3>About Caleb Schell</h3>
+        <p>Caleb Schell is a student at Catawba College, located in the peidmont region of North Carolina. There he is studying 
+          Business Administration with a focus on Accounting, along with a degree in Information Systems and Technology.
+          Passionate about what he does in and outside the classroom, Caleb is also involved in the college's admissions department, welcoming prospective students and their families to campus.
+        
+        </p>
+
+        <p>While mainly studying business and technology, Caleb has a strong interest in 
+          exploring how people relate to each other and the psychological aspects behind human interaction.
+          By learning about body language, social cues, and other psychological principles, Caleb aims to better 
+          understand how people connect and communicate with one another. Games create a unique opportunity to explore these concepts without
+          the pressures of typical social interactions, allowing for more genuine and insightful observations to be made.
+
+        </p>
+
+        <p>
+          Caleb is excited to share his insights and experiences with the community, hoping to inspire others to look at games and human interaction in a new light.
+        </p>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Lecture Notes</h3>
+          <h4>Event change for November</h4>
+          <p>SJV Town Hall is pleased to announce the addition of award-winning author Andrew Ross Sorkin. The appearance of previously scheduled speaker, Greg Mortenson, has been postponed.</p>
+        </div>
+
+        <div class="card">
+          <h3>Day, time, and location</h3>
+          <p>All one-hour lectures are on the second Wednesday of the month beginning at 10:30 a.m. at William Saroyan Theatre, 700 M Street, Fresno, CA.</p>
+        </div>
+
+        <div class="card">
+          <h4>Contact</h4>
+          <p style="margin:.25rem 0">info@sjvtownhall.org</p>
+          <p style="margin:.25rem 0">(555) 123-4567</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> San Joaquin Valley Town Hall — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
